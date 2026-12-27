@@ -1,0 +1,200 @@
+[
+ {
+  "q": "Hvilken sang er dette, og hvem synger?",
+  "options": [
+   "Mariah Carey",
+   "Ariana Grande",
+   "Taylor Swift"
+  ],
+  "answer": "Santa Tell Me – Ariana Grande",
+  "fact": "Fra 2014. Ett poeng for tittelen og ett for artisten.",
+  "spotify": "0lizgQ7Qw35od7CYaoMBZb",
+  "start": 30,
+  "title_at": 61
+ },
+ {
+  "q": "Hvilken sang er dette, og hvem synger?",
+  "options": [
+   "Sissel",
+   "Maria Mena",
+   "Kurt Nilsen"
+  ],
+  "answer": "Glade jul – Sissel",
+  "fact": "Fra juleplata hennes fra 1987, en av de mest solgte platene i Norge.",
+  "spotify": "06yfYh6mWuZkajN02iVcGo",
+  "start": 39
+ },
+ {
+  "q": "Hvilken sang er dette, og hvem synger?",
+  "options": [
+   "Dolly Parton",
+   "Connie Francis",
+   "Brenda Lee"
+  ],
+  "answer": "Rockin' Around the Christmas Tree – Brenda Lee",
+  "fact": "Hun var bare 13 år da hun sang den inn i 1958.",
+  "spotify": "2EjXfH91m7f8HiJN1yQg97",
+  "start": 30,
+  "title_at": 49
+ },
+ {
+  "q": "Hvilken sang er dette, og hvem synger?",
+  "options": [
+   "John Lennon",
+   "Paul McCartney",
+   "Elton John"
+  ],
+  "answer": "Happy Xmas (War Is Over) – John Lennon og Yoko Ono",
+  "fact": "Fra 1971. Barnekoret er Harlem Community Choir.",
+  "spotify": "27RYrbL6S02LNVhDWVl38b",
+  "start": 7,
+  "title_at": 22
+ },
+ {
+  "q": "Hvilken sang er dette, og hvem synger?",
+  "options": [
+   "Adele",
+   "Sia",
+   "Billie Eilish"
+  ],
+  "answer": "Snowman – Sia",
+  "fact": "Fra juleplata Everyday Is Christmas i 2017.",
+  "spotify": "7uoFMmxln0GPXQ0AcCBXRq",
+  "start": 33,
+  "title_at": 61
+ },
+ {
+  "q": "Hvem synger «All I Want for Christmas Is You», og hvilket år kom den ut?",
+  "options": [
+   "Whitney Houston",
+   "Mariah Carey",
+   "Céline Dion"
+  ],
+  "answer": "Mariah Carey, 1994",
+  "fact": "Ett poeng for artisten og ett for året. Den nådde først førsteplassen i USA i 2019.",
+  "spotify": "0bYg9bo50gSsH3LtXe2SQn",
+  "start": 28
+ },
+ {
+  "q": "Hvilken duo ga ut «Last Christmas» i 1984?",
+  "options": [
+   "Wham!",
+   "Roxette",
+   "Eurythmics"
+  ],
+  "answer": "Wham!",
+  "fact": "Det vil si George Michael og Andrew Ridgeley. George Michael skrev sangen.",
+  "spotify": "2FRnf9qhLbvw8fu4IBXx78",
+  "start": 17
+ },
+ {
+  "q": "Hvem synger «Feliz Navidad», og hvilket år kom den ut?",
+  "options": [
+   "Julio Iglesias",
+   "Ricky Martin",
+   "José Feliciano"
+  ],
+  "answer": "José Feliciano, 1970",
+  "fact": "Ett poeng for artisten og ett for året. Han er fra Puerto Rico, og tittelen betyr god jul.",
+  "spotify": "7taXf5odg9xCAZERYfyOkS",
+  "start": 10
+ },
+ {
+  "q": "Hvem sitter i bilkø og synger «Driving Home for Christmas»?",
+  "options": [
+   "Chris Rea",
+   "Bruce Springsteen",
+   "Rod Stewart"
+  ],
+  "answer": "Chris Rea",
+  "fact": "Ideen fikk han i bilen på vei hjem til Middlesbrough.",
+  "spotify": "3Z3QhZAZpqwZa1phsbQ3JZ",
+  "start": 22
+ },
+ {
+  "q": "Hvilket kor er kjent for «En stjerne skinner i natt»?",
+  "options": [
+   "Sølvguttene",
+   "Oslo Gospel Choir",
+   "Det Norske Jentekor"
+  ],
+  "answer": "Oslo Gospel Choir",
+  "fact": "Tore W. Aas, som startet koret, laget melodien. Eyvind Skeie skrev teksten.",
+  "spotify": "7KT0MWuO7tQAdhqDXVjaHG",
+  "start": 57
+ },
+ {
+  "q": "Nissen sitter på låven med julegrøten sin. Hvilke dyr vil også ha?",
+  "options": [
+   "Musene",
+   "Kattene",
+   "Rottene"
+  ],
+  "answer": "Rottene",
+  "fact": "Nissen truer med å hente katta. Margrethe Munthe skrev den norske teksten «På låven sitter nissen».",
+  "spotify": "7w3V9qK1ZIB3IVB7n7hBdP",
+  "start": 39
+ },
+ {
+  "q": "Så går vi rundt om en enebærbusk. Hvilken dag vasker vi tøyet?",
+  "options": [
+   "Mandag",
+   "Onsdag",
+   "Lørdag"
+  ],
+  "answer": "Mandag",
+  "fact": "Tidlig mandag morgen, for å være nøyaktig.",
+  "spotify": "3Hn4tJ1KMz1Dn7KAgLWn79",
+  "start": 0
+ },
+ {
+  "q": "Hvem skrev teksten til «Musevisa»?",
+  "options": [
+   "Thorbjørn Egner",
+   "Alf Prøysen",
+   "Anne-Cath. Vestly"
+  ],
+  "answer": "Alf Prøysen",
+  "fact": "Musefamilien feirer jul og passer seg for fella. Teksten er fra 1940-tallet.",
+  "spotify": "1WDxAAzaf9GOYFelZYY4AN",
+  "start": 6
+ },
+ {
+  "q": "I hvilket land ble «Glade jul» sunget for første gang, og hvilket år?",
+  "options": [
+   "Østerrike",
+   "Tyskland",
+   "England"
+  ],
+  "answer": "Østerrike, 1818",
+  "fact": "Ett poeng for landet og ett for året. Det var julaften i landsbyen Oberndorf, med gitar til.",
+  "spotify": "1ptP6bB0n769pv30srhMCv",
+  "start": 5
+ },
+ {
+  "q": "Denne spilles baklengs. Hvilken sang er det?",
+  "options": [
+   "Bjelleklang",
+   "Rudolf er rød på nesen",
+   "Deck the Halls"
+  ],
+  "answer": "Bjelleklang",
+  "fact": "Jingle Bells på engelsk. Spill originalen, så hører alle den riktig vei.",
+  "reverse": true,
+  "spotify": "4KV9bM7a1KDc7b7OakFZic",
+  "start": 27,
+  "track": 1440862184
+ },
+ {
+  "q": "Fire julesanger spilles oppå hverandre. Hvilke?",
+  "options": [],
+  "answer": "White Christmas, Let It Snow, Nå tennes tusen julelys og Do They Know It’s Christmas?",
+  "fact": "Ett poeng for hver sang.",
+  "mix": [
+   1425235073,
+   1440830243,
+   1443295010,
+   1609249447
+  ]
+ }
+]

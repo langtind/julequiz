@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><title>Julequiz med Sonos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a40f1c"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:Young;src:url(/font.woff2) format("woff2");font-display:block}
+:root{--red:#a40f1c;--tone:#ab1824;--deep:#760914;--paper:#fff3e4;--soft:#ffc4b8;--fir:#0d3f30;--out:cubic-bezier(.2,.8,.2,1);--side:max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;overflow-x:clip;background:var(--deep)}
+body{position:relative;margin:0;min-height:100dvh;background:var(--red);color:var(--paper);font:17px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;min-height:48px;touch-action:manipulation;cursor:pointer}
+:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block}
+#bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#sky{position:absolute;right:-170px;top:-120px;width:520px;color:var(--tone);transition:rotate .7s var(--out)}
+#sky svg{animation:turn 90s linear infinite paused}.playing #sky svg{animation-play-state:running}
+@keyframes turn{to{rotate:360deg}}
+header,main,footer{position:relative;width:100%;max-width:560px;margin-inline:auto;padding-inline:var(--side)}
+header{display:flex;align-items:center;padding-top:max(8px,env(safe-area-inset-top))}
+#sp{display:flex;align-items:center;gap:8px;font-weight:600;margin-right:auto;max-width:58%}
+#spn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v{width:48px;display:grid;place-items:center}#up{margin-right:-15px}
+#vol{width:30px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+main{flex:1;display:flex;flex-direction:column;padding-block:6px 16px}
+#prog{display:flex;gap:4px;margin-bottom:clamp(12px,2.6vh,26px)}
+#prog i{flex:1;height:4px;border-radius:2px;background:var(--deep)}#prog i:nth-child(5n+1):not(:first-child){margin-left:10px}
+#prog .d{background:var(--soft)}#prog .c{background:var(--paper);scale:1 1.75}
+#n{margin:0 0 6px;color:var(--soft);font-size:15px}
+h1{font:400 clamp(26px,7.4vw,34px)/1.14 Young,Georgia,serif;margin:0;text-wrap:balance}
+ul{margin:clamp(10px,2vh,20px) 0;padding:0;list-style:none}
+li{display:flex;gap:14px;align-items:baseline;padding:clamp(4px,.8vh,8px) 0;font-size:21px;line-height:1.3}
+li b{font:400 18px Young,Georgia,serif;color:var(--soft);width:16px}
+/* Luken: to papirdører med svaret bak */
+#ans{position:relative;display:block;width:100%;flex:1;min-height:136px;max-height:190px;margin-top:auto;perspective:900px;border-radius:12px;text-align:left}
+#in{position:absolute;inset:0;border-radius:12px;background:var(--fir);padding:12px 18px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 3px 0 #082c21}
+#in>*{visibility:hidden}.open #in>*{visibility:visible}
+#a{font:400 clamp(22px,6.2vw,28px)/1.14 Young,Georgia,serif}#f{font-size:16px;line-height:1.36;margin-top:6px}
+.leaf{position:absolute;top:0;bottom:0;width:50%;transition:transform .55s var(--out),opacity .2s .28s}
+.leaf div{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--red)}
+.leaf svg{position:absolute;top:0;width:200%;height:100%}
+.l{left:0;transform-origin:0 50%;z-index:1}.l div{border-radius:12px 0 0 12px;box-shadow:inset -1px 0 #e6cdb8}
+.r{right:0;transform-origin:100% 50%}.r div{border-radius:0 12px 12px 0}.r svg{right:0}
+.open .l{transform:rotateY(-104deg);opacity:0}.open .r{transform:rotateY(104deg);opacity:0}
+.now .leaf{transition:none}
+#ans:active:not(.open) .l{transform:rotateY(-9deg)}#ans:active:not(.open) .r{transform:rotateY(9deg)}
+#seal{position:absolute;right:-42px;top:50%;margin-top:-42px;width:84px;height:84px;border-radius:50%;background:var(--red);color:var(--paper);display:grid;place-content:center;text-align:center;box-shadow:0 0 0 5px var(--paper);font-size:14px;font-weight:600;line-height:1.1}
+#seal b{font:400 34px/1 Young,Georgia,serif}
+#err{max-width:520px;margin:0 auto 12px;padding:4px 14px;min-height:52px;border-radius:12px;background:var(--paper);color:#7a0a14;font-size:15px;line-height:1.25;display:flex;align-items:center;gap:14px;justify-content:space-between}#err button{flex:none;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+footer{position:sticky;bottom:0;max-width:none;background:var(--deep);padding-block:14px max(6px,env(safe-area-inset-bottom))}
+#dock{max-width:520px;margin:auto;display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;text-align:center}
+#dock .g{font-weight:600;min-height:64px;font-size:18px}#prev{text-align:left!important}#next{text-align:right}
+#prev:disabled{opacity:.4}#dock .jul{font:400 19px Young,Georgia,serif;color:var(--soft);cursor:default}
+#go{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;transition:scale .16s var(--out)}#go:active{scale:.95}#go.wait{opacity:.6}
+#go .disc{position:absolute;inset:9px;border-radius:50%;background:var(--paper)}
+#ring{position:absolute;inset:0;rotate:-90deg}#ring circle{fill:none;stroke-width:4}
+#ring .t{stroke:#97202b}#arc{stroke:var(--soft);stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset .95s linear}
+.starting #ring{animation:spin 1s linear infinite}.starting #arc{transition:none}@keyframes spin{from{rotate:-90deg}to{rotate:270deg}}
+#ico{position:relative;width:34px;height:34px;fill:var(--red)}
+#lab{grid-column:1/-1;font-size:20px;font-weight:650;margin-top:8px;line-height:1.25;font-variant-numeric:tabular-nums}
+#sub{grid-column:1/-1;min-height:44px;display:grid;place-items:center;font-size:15px;color:var(--soft)}#sub button{min-height:44px;padding:0 18px;font-size:16px;font-weight:600;color:var(--paper);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px}
+dialog{border:0;margin:auto auto 0;width:100%;max-width:560px;padding:24px var(--side) max(20px,env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--paper);color:#4d0710}
+dialog[open]{animation:up .32s var(--out)}@keyframes up{from{transform:translateY(60%)}}
+dialog::backdrop{background:#3b040bb8}
+h2{outline:0;font:400 26px/1.15 Young,Georgia,serif;margin:0 0 8px}
+#rooms label{display:flex;align-items:center;gap:14px;min-height:56px;font-size:19px;border-bottom:1px solid #ecd6c2}#rooms small{display:block;font-size:14px;color:#8a4a4a}
+#rooms input{appearance:none;flex:none;width:28px;height:28px;margin:0 0 0 auto;border:2px solid #b98a7e;border-radius:50%;display:grid;place-items:center}
+#rooms input:checked{background:var(--red);border-color:var(--red)}#rooms input:checked::after{content:"";width:12px;height:6px;border:solid var(--paper);border-width:0 0 3px 3px;rotate:-45deg;translate:0 -2px}
+#rooms input:disabled{opacity:.5}dialog :focus-visible{outline-color:var(--red)}dialog h2:focus-visible{outline:0}
+#done{width:100%;min-height:56px;margin-top:18px;border-radius:14px;background:var(--red);color:var(--paper);font-weight:650;font-size:18px}
+@media(max-height:700px){#ans{min-height:122px}h1{font-size:26px}li{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.starting #arc{stroke-dashoffset:60}}
+@media(max-height:655px){#ans{min-height:104px}#seal{scale:.9}main{padding-bottom:12px}}
+</style></head><body>
+<div id="bg" aria-hidden="true"><div id="sky"></div></div>
+<header><button id="sp" aria-haspopup="dialog"><span id="spn"></span><svg width="14" height="9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l5 5 5-5"/></svg></button><button class="v" id="dn" aria-label="Lavere volum"><svg width="18" height="18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 9h14"/></svg></button><span id="vol" aria-label="Volum"></span><button class="v" id="up" aria-label="Høyere volum"><svg width="18" height="18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 9h14M9 2v14"/></svg></button></header>
+<main>
+<div id="prog" aria-hidden="true"></div>
+<p id="n"></p><h1 id="q"></h1><ul id="o"></ul>
+<button id="ans" aria-expanded="false" aria-label="Vis svaret"><span id="in"><span id="a"></span><span id="f"></span></span>
+<span class="leaf r" aria-hidden="true"><div></div></span><span class="leaf l" aria-hidden="true"><div></div><span id="seal">Svar<b id="sn"></b></span></span></button>
+</main>
+<footer><div id="err" role="alert" hidden><span id="msg"></span><button id="retry">Prøv igjen</button></div>
+<div id="dock"><button class="g" id="prev">Forrige</button>
+<button id="go"><svg id="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="t" cx="46" cy="46" r="43"/><circle id="arc" cx="46" cy="46" r="43" pathLength="100"/></svg><span class="disc"></span><svg id="ico" viewBox="0 0 34 34" aria-hidden="true"><path/></svg></button>
+<button class="g" id="next">Neste</button>
+<div id="lab"></div><div id="sub"><span id="tip"></span><button id="alt" hidden></button></div></div></footer>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh" tabindex="-1" autofocus>Hvor skal det spille?</h2><div id="rooms"></div><button id="done">Ferdig</button></dialog>
+<script>
+const $=i=>document.getElementById(i),store=(k,v)=>{try{if(v===undefined)return localStorage[k];localStorage[k]=v}catch{}};
+const ROUND=['Sang og artist','Hvem synger?','Litt av hvert','Finale'];
+const ICON={play:'M10 5.5v23a1.5 1.5 0 0 0 2.3 1.3l17-11.5a1.5 1.5 0 0 0 0-2.6l-17-11.5A1.5 1.5 0 0 0 10 5.5z',back:'M24 5.5v23a1.5 1.5 0 0 1-2.3 1.3l-17-11.5a1.5 1.5 0 0 1 0-2.6l17-11.5A1.5 1.5 0 0 1 24 5.5z',pause:'M8 5h6.5v24H8zM19.5 5H26v24h-6.5z'};
+
+// Selburose: åtte brettede blader. Halve bladet er lysere, som papir i lys fra siden.
+function rose(x,y,r,o=.62){
+  let s='';const p=(a,l)=>(x+Math.cos(a)*l).toFixed(1)+' '+(y+Math.sin(a)*l).toFixed(1),q=Math.PI/4,e=r*.541;
+  for(let k=0;k<8;k++){const a=k*q+q/2;s+=`<path d="M${p(a,r*.05)}L${p(a-q/2,e)}L${p(a,r)}z"/><path d="M${p(a,r*.05)}L${p(a+q/2,e)}L${p(a,r)}z" opacity="${o}"/>`}
+  return s}
+const gem=(x,y,r)=>`<path d="M${x} ${y-r}l${r} ${r}-${r} ${r}-${r}-${r}z"/>`;
+// Tegnes etter lukens faktiske form, så sidestjernene aldri kuttes
+function paper(w,h){
+  const m=w/2,c=h/2,R=h*.56,d=m*.7,r=Math.min(h*.29,m*.27);let s=rose(m,c,R);
+  for(const k of[-1,1]){s+=rose(m+k*d,c,r);for(const y of[15,h-15])s+=gem(m+k*m*.47,y,6)+gem(m+k*(m-14),y,6)}
+  return `<svg viewBox="0 0 ${w} ${h}" fill="currentColor">${s}</svg>`}
+new ResizeObserver(([e])=>{const {width:w,height:h}=e.contentRect;if(h)document.querySelectorAll('.leaf div').forEach(d=>d.innerHTML=paper(w,h))}).observe($('ans'));
+$('sky').innerHTML=`<svg viewBox="0 0 200 200" fill="currentColor">${rose(100,100,98,.55)}</svg>`;
+
+let rooms=[],sel=[],Q=[],i=(+new URLSearchParams(location.search).get('q')||+store('i')+1||1)-1;
+let live={},gen=0,pending=null,failed=null,queue=Promise.resolve(),act=()=>{},alt=()=>{},seen='';
+const plural=n=>`${n} ${n===1?'sekund':'sekunder'}`,open=()=>$('ans').classList.contains('open');
+// Kommandoer sendes én og én, så et stopp aldri kan komme fram etter neste avspilling
+const send=b=>queue=queue.then(()=>request({speaker:sel[0],...b}));
+async function request(b){
+  try{const r=await fetch('/do',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}),j=await r.json();
+    if(j.error)throw Error(j.error);if(failed?.do===b.do)clear();if('volume'in j)$('vol').textContent=j.volume;return j}
+  catch(e){failed=b;$('msg').textContent=e.message.replace(/^\w+: /,'');$('err').hidden=false}
+}
+const clear=()=>{failed=null;$('err').hidden=true};
+async function play(b){
+  const n=i;if(pending===n)return;pending=n;clear();ui();
+  const ok=await send({n:n+1,...b});if(ok&&b.do==='play'&&!b.reverse)store('last',n);
+  await poll();if(pending===n)pending=null;ui()}
+const length=()=>{const {start,title_at:t,reverse,mix}=Q[i];if(mix&&open())return 28;if(reverse||mix)return 29;return t-1>start?Math.min(30,t-1-start):30};
+
+// Én hovedhandling om gangen, valgt ut fra hva som spiller og om luken er åpen
+function ui(){
+  if(!Q.length)return;
+  const x=Q[i],own=x.reverse||x.mix,here=live.n===i+1,quiz=i<10,again=+(store('last')??-1)===i,shown=open();
+  const wait=pending===i,start=wait&&!here||here&&live.starting,timed=here&&'left'in live;
+  const clip=()=>play({do:'play',reverse:false}),back=()=>play({do:'play',reverse:true});
+  let icon='play',lab,tip='',more='',arc=0;alt=clip;
+  if(start){lab='Starter …';act=()=>{};arc=70}
+  else if(here&&live.paused){lab='Fortsett';act=()=>play({do:'continue'});more='Fra starten';alt=own&&!shown?back:clip;if(timed)arc=Math.max(0,100-live.left/length()*100)}
+  else if(here){icon='pause';lab=timed?`Stopper om ${plural(live.left)}`:'Spiller';act=()=>play({do:'pause'});if(timed)arc=100-Math.max(0,live.left-1)/length()*100}
+  else if(x.mix){if(shown){lab='Spill én og én';act=clip;more='Miksen igjen';alt=back}else{lab='Spill miksen';act=back;tip=plural(length())}}
+  else if(x.reverse){if(shown){lab='Spill riktig vei';act=clip;more='Baklengs igjen';alt=back}else{icon='back';lab='Spill baklengs';act=back;tip=plural(length())}}
+  else if(!quiz){lab=again?'Spill sangen igjen':'Spill sangen';act=clip;tip=shown?'':'Etter svaret'}
+  else if(again&&shown){lab='Spill resten';act=()=>play({do:'resume'});more='Klippet igjen'}
+  else{lab=again?'Spill klippet igjen':'Spill klippet';act=clip;tip=plural(length())+(length()<30?', stopper før tittelen':'')}
+  if(here&&live.paused&&timed)tip='';
+  document.body.classList.toggle('playing',here&&!live.paused&&!start);$('go').classList.toggle('starting',!!start);$('go').classList.toggle('wait',wait&&!start);
+  $('arc').style.strokeDashoffset=arc;
+  const key=[icon,lab,tip,more].join('|');if(key===seen)return;seen=key;
+  $('ico').firstChild.setAttribute('d',ICON[icon]);$('go').setAttribute('aria-label',icon==='pause'?'Pause':lab);
+  $('lab').textContent=lab;$('tip').textContent=tip;$('tip').hidden=!tip;$('alt').textContent=more;$('alt').hidden=!more;
+}
+async function poll(){const g=++gen;try{const l=await(await fetch('/live')).json();if(g===gen)live=l}catch{}}
+async function tick(){if(!document.hidden){await poll();ui()}setTimeout(tick,400)}
+
+function show(on,now){
+  const c=$('ans').classList;c.toggle('now',!!now);c.toggle('open',on);
+  $('ans').setAttribute('aria-expanded',on);
+  if(on)$('ans').removeAttribute('aria-label');else $('ans').setAttribute('aria-label','Vis svaret');ui()}
+function draw(){
+  const x=Q[i],end=i===Q.length-1;show(false,true);store('i',i);history.replaceState(null,'','?q='+(i+1));
+  $('prog').innerHTML=Q.map((_,k)=>`<i class="${k<i?'d':k===i?'c':''}"></i>`).join('');
+  $('o').hidden=!x.options.length;$('sky').style.rotate=(i/5|0)*45+'deg';
+  $('n').textContent=`Spørsmål ${i+1} av ${Q.length}, ${ROUND[i/5|0].toLowerCase().replace('?','')}`;$('q').textContent=x.q;
+  $('o').replaceChildren(...x.options.map((t,k)=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent='ABC'[k];l.append(b,t);return l}));
+  $('sn').textContent=i+1;$('a').textContent=x.answer;$('f').textContent=x.fact;
+  $('prev').disabled=!i;$('next').disabled=end;$('next').textContent=end?'God jul!':'Neste';$('next').classList.toggle('jul',end);ui();scrollTo(0,0);
+}
+const step=d=>{if(i+d<0||i+d>=Q.length)return;if(live.n||pending!==null)send({do:'stop'});gen++;live={};clear();i+=d;draw()};
+const showRooms=()=>{
+  $('spn').textContent=sel.join(' + ')||'Ingen høyttaler';
+  const count=s=>rooms.filter(o=>o.system===s).length;
+  $('rooms').replaceChildren(...rooms.map(({name,system})=>{
+    const l=document.createElement('label'),t=document.createElement('span'),c=document.createElement('input');c.type='checkbox';c.checked=sel.includes(name);t.textContent=name;
+    if(count(system)===1&&rooms.length>1){const m=document.createElement('small');m.textContent='Eget Sonos-system, spiller alene';t.append(m)}
+    c.onchange=async()=>{
+      const same=sel.filter(n=>n!==name&&rooms.find(o=>o.name===n).system===system),next=c.checked?[...same,name]:sel.filter(n=>n!==name);
+      if(!next.length){c.checked=true;return}
+      $('rooms').querySelectorAll('input').forEach(e=>e.disabled=true);
+      const j=await send({do:'group',names:next});if(j){rooms=j.speakers;sel=next;store('sp',sel[0])}showRooms()};
+    l.append(t,c);return l}));
+};
+$('go').onclick=()=>act();$('alt').onclick=()=>alt();$('ans').onclick=()=>show(!open());
+$('retry').onclick=()=>{const b=failed;clear();if(!Q.length)return location.reload();if(!b)return;['play','resume','pause','continue'].includes(b.do)?play(b):send(b)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('sp').onclick=()=>$('dlg').showModal();$('done').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('dn').onclick=()=>send({do:'volume',step:-3});$('up').onclick=()=>send({do:'volume',step:3});
+fetch('/quiz').then(r=>r.json()).then(d=>{Q=d.quiz;i=Math.max(0,Math.min(Math.trunc(i),Q.length-1));rooms=d.speakers;
+  // Start med gruppen som den faktisk er på Sonos nå
+  const main=rooms.find(o=>o.name===store('sp'))||rooms.find(o=>o.name==='Stue')||rooms[0];
+  if(main)sel=[main.name,...rooms.filter(o=>o.group===main.group&&o!==main).map(o=>o.name)];
+  showRooms();draw();if(main)send({do:'status'});tick()}).catch(()=>{$('msg').textContent='Får ikke kontakt med Mac-en. Er serveren i gang?';$('err').hidden=false});
+</script></body></html>
